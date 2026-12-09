@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215228-12F8-GabricShallitExpectedWidth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k\\ge 2$ be an integer, and choose a word $w$ of length $n$ uniformly from the words over $\\Sigma_k=\\{0,\\ldots,k-1\\}$. A block palindrome factorization is a decomposition\n$$w=w_m\\cdots w_1w_0w_1\\cdots w_m$$\nin which $w_1,\\ldots,w_m$ are nonempty and the centre block $w_0$ may be empty. The width is the number of nonempty blocks. Let $W(w)$ be the maximum width over these factorizations, and let $E_{n,k}$ be the mean of $W(w)$.\n\nTo specify the coefficients, let $T(N,j)$ be the entry of the OEIS A274190 triangle at row $N$ and column $j$, with both indices starting at zero. Set $T(N,0)=1$, set $T(N,j)=0$ for $j>N$, and use\n$$T(N,j)=T(N-1,j-1)+T(N-1,2j)\\qquad(1\\le j\\le N).$$\nThe reverse-row limits $b_d=\\lim_{N\\to\\infty}T(N,N-d)$, for $d\\ge 0$, give OEIS A274199, starting with $b_0=1$.\n\nShow that these coefficient limits exist and that, for every integer $k\\ge 2$, the series below converges and gives the limiting expected width\n$$\\lim_{n\\to\\infty} E_{n,k}=1+\\sum_{d=1}^{\\infty}\\frac{2b_d}{k^d}.$$",
+          "title": "Gabric–Shallit Conjecture 5 on the expected width of the largest block palindrome factorization",
+          "value": "The expansion gives the limiting mean for every alphabet size and identifies its coefficients with the reverse-row limits of an integer triangle."
+        },
+        "zh": {
+          "statement": "设 $k\\ge 2$ 为整数，从字母表 $\\Sigma_k=\\{0,\\ldots,k-1\\}$ 上的所有长度为 $n$ 的词中等概率选取一个词 $w$。块回文分解是指分解\n$$w=w_m\\cdots w_1w_0w_1\\cdots w_m,$$\n其中 $w_1,\\ldots,w_m$ 均非空，中心块 $w_0$ 可以为空。分解的宽度是其中非空块的个数。记 $W(w)$ 为这些分解的最大宽度，记 $E_{n,k}$ 为 $W(w)$ 的期望。\n\n为确定系数，记 $T(N,j)$ 为 OEIS A274190 三角表第 $N$ 行、第 $j$ 列的元素，行列均从零开始编号。规定 $T(N,0)=1$，当 $j>N$ 时令 $T(N,j)=0$，其余情形按\n$$T(N,j)=T(N-1,j-1)+T(N-1,2j)\\qquad(1\\le j\\le N)$$\n递推。从每行右端起取同一偏移 $d\\ge 0$ 得到的极限 $b_d=\\lim_{N\\to\\infty}T(N,N-d)$ 给出 OEIS A274199，其首项 $b_0=1$。\n\n证明上述系数极限存在，并证明对每个整数 $k\\ge 2$，下列级数收敛且给出期望宽度的极限\n$$\\lim_{n\\to\\infty} E_{n,k}=1+\\sum_{d=1}^{\\infty}\\frac{2b_d}{k^d}.$$",
+          "title": "Gabric–Shallit 关于最大块回文分解期望宽度的猜想 5",
+          "value": "这个展开式确定了每种字母表大小下期望宽度的极限。它的系数来自整数三角表各行从右端取固定偏移所得的极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Gabric",
+          "Jeffrey Shallit"
+        ],
+        "locator": "arXiv:2302.13147v2, §3, Conjecture 5, p. 5. Section 1, pp. 1–2, defines the alphabet, the factorization and its width. Section 3, p. 5, defines the expected width and displays the first coefficients.",
+        "path": "README.md",
+        "prior_credit": "Daniel Gabric and Jeffrey Shallit proposed Conjecture 5 in the 2023 paper. TrureTuring’s fixed result proves the reverse-row coefficient limits, summability, and convergence of the uniform expected width to the conjectured value for every integer k ≥ 2.",
+        "revision": "10f9ff8a9118f8027d1e90e45f6b7a8b76f53c81",
+        "sha256": "2bbc096e58c7c23b5bdf360c4f6ce724a1efa4a53fd47cfaf2e4bbfc2208c596"
+      },
+      "state": "preparing",
+      "target_digest": "49360d1d7c5fe21c056ec108fb07cf8c152c9a7844c19b2648119edbcefbde7e"
+    }
+  }
 }
