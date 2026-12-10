@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty bs allows a centre-only factorization. If the input word is empty, both bs and c must be empty.",
+      "clause": "block-palindrome-factorization",
+      "conclusion": "The equality concatenates paired blocks in the same order as the frozen display and the definition on page 2.",
+      "definitions": "The list bs stores w₁ through wₘ from the centre outward. Reversing bs orders the blocks on the left and preserves the letters in each block.",
+      "dependencies": "The predicate uses finite lists, membership and concatenation. The alphabet specialization to Fin k occurs in the expectation.",
+      "hypotheses": "Each member of bs is nonempty. The centre c is an arbitrary list, including the empty list.",
+      "nonvacuity": "Choosing bs empty and c equal to w gives a factorization for every word, including the empty word.",
+      "quantifiers": "The factorization predicate applies to each word, each finite list of paired blocks, and each candidate centre block.",
+      "scope_and_credit": "Gabric and Shallit give this definition in section 1, page 2. The Lean comments credit the adaptation from GreedyRenewal at the pinned TrureTuring revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With bs empty and c nonempty the width is one. With c empty the width is even, and the empty word has width zero.",
+      "clause": "maximum-width",
+      "conclusion": "Largest width in Lean is the maximum number of nonempty blocks, as requested by the source definition.",
+      "definitions": "The width counts two copies of each paired block and one centre exactly when c is nonempty. The natural-number supremum then selects the maximum.",
+      "dependencies": "The supremum uses IsBPFactorization to restrict the admissible witnesses and bpWidth to assign their widths.",
+      "hypotheses": "Only valid factorizations contribute widths. Nonemptiness of the paired blocks implies that their count is bounded by the word length.",
+      "nonvacuity": "The centre-only factorization makes the set of widths nonempty. Every counted block consumes a letter, so the set is bounded and its supremum is attained.",
+      "quantifiers": "For each word the set of widths ranges over all pairs bs and c that satisfy the factorization predicate.",
+      "scope_and_credit": "Section 1 on page 2 supplies the width and largest-factorization convention. The empty-word case also agrees with Theorem 2, which gives LBP_k(0,0)=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the function space has one element, the empty word. Its width is zero and the denominator is one.",
+      "clause": "uniform-expectation",
+      "conclusion": "Averaging largestBPWidth word by word equals the source expectation E_{n,k}, which groups the same sum by the width of each word.",
+      "definitions": "Fin k represents the k symbols from zero through k minus one. List.ofFn identifies position-indexed words with lists and the denominator is k to the power n.",
+      "dependencies": "This correspondence uses the bijection List.ofFn, the cardinality of Fin n → Fin k and the maximal-width definition.",
+      "hypotheses": "The proposition assumes k is a natural number at least two, which makes the denominator positive for all natural lengths n.",
+      "nonvacuity": "For each k at least two and each n there are k to the power n words, including the all-zero word.",
+      "quantifiers": "The average is taken for a fixed alphabet size k over every function from Fin n to Fin k, once per length-n word.",
+      "scope_and_credit": "The alphabet is given in section 1, page 1. The uniform weighted expectation is given at the start of section 3, page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row zero, column zero is one and every positive column is zero. A recursive call to column 2j beyond the preceding row contributes zero.",
+      "clause": "triangle-coefficients",
+      "conclusion": "The equations in a274190 give exactly the zero-indexed A274190 recurrence and boundary entries stated in the frozen manuscript.",
+      "definitions": "The first equation fixes column zero. In the recursive branch n+1 is N and m+1 is j, so the preceding row is n and the columns are m and 2*(m+1).",
+      "dependencies": "The coefficient specification uses the A274190 recurrence and the reverse-row description of A274199 recorded in the fixed archive.",
+      "hypotheses": "The positive-row, positive-column branch uses the recurrence only when the column is in range. Values past the row are set to zero.",
+      "nonvacuity": "Every pair of natural indices has a value because the recursive calls reduce the row index and the zero row is explicit.",
+      "quantifiers": "The row N and column j are natural numbers. The recurrence applies for every positive column j at most N.",
+      "scope_and_credit": "The triangle is an explicit coefficient definition for the OEIS sequence named by Gabric and Shallit. The stated recurrence is credited to the fixed CompositionInversion formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d=0 the sequence uses the main right-edge diagonal. For d positive, the finitely many N below d do not affect the real limit.",
+      "clause": "reverse-row-limits",
+      "conclusion": "The first conjunct gives every b_d as the indicated limit. At d=0 the diagonal entries equal one by the triangle recurrence, fixing b₀.",
+      "definitions": "For fixed d, the column N-d reads d places left of the rightmost entry of row N. The natural triangle values are cast to real numbers before taking the limit.",
+      "dependencies": "The limit clause uses a274190 and the usual uniqueness of limits in the real numbers to identify a with the coefficients b.",
+      "hypotheses": "The row N tends to infinity with d fixed. The manuscript restricts to N at least d, which holds eventually in the full natural-number sequence used by Lean.",
+      "nonvacuity": "The natural rows with N at least d form a cofinal tail for each d. The archive records stabilization from row 2d, with value T(2d,d).",
+      "quantifiers": "The witness a gives a real limit for every natural offset d. Uniqueness of each limit makes the coefficient sequence independent of the chosen k.",
+      "scope_and_credit": "Conjecture 5 specifies A274199, and the frozen formulation defines its entries by stabilized reverse rows. The fixed archive records this coefficient identification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term is 2/k and the next two are 4/k² and 6/k³. The d=0 entry supplies no term to this summation.",
+      "clause": "series-convergence",
+      "conclusion": "Summable requires the infinite series to converge as an actual real sum, as implicit in the equality stated in Conjecture 5.",
+      "definitions": "The series has real terms 2b_d/k^d for d from one onward. Lean indexes them with i starting at zero and d equal to i+1.",
+      "dependencies": "The summability obligation uses the b_d from the reverse-row limits. The displayed empirical coefficients fix the paper’s A274199 indexing at d=1.",
+      "hypotheses": "The premise 2 ≤ k ensures a nonzero base for the powers in each denominator. The previous conjunct determines the coefficients uniquely.",
+      "nonvacuity": "The requirement includes the binary alphabet and all larger finite alphabets. It applies to the full series over positive offsets.",
+      "quantifiers": "Summability is required separately for every fixed natural alphabet size k at least two, with the same coefficient witness used in the limit equality.",
+      "scope_and_credit": "The series and the factor of two are from Gabric and Shallit, page 5. The fixed TrureTuring result explicitly establishes its summability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion includes k=2 and uses all lengths. The finite initial convention at n=0 has no effect on convergence at infinity.",
+      "clause": "limiting-expected-width",
+      "conclusion": "The final Tendsto proves the positive direction of the conjectured equality with E_k. It supplies the existence of E_k as part of the same limit assertion.",
+      "definitions": "The sequence is expectedWidth k n and the limit value is one plus the real sum of the terms with i+1 as the positive index d.",
+      "dependencies": "The limiting assertion uses the uniform average, the full reverse-row limit clause and summability. The source itself labels existence as Theorem 4.",
+      "hypotheses": "The alphabet size is fixed during the length limit. The expected value is uniform and the preceding conjunct ensures the series is summable.",
+      "nonvacuity": "The expectation sequence is defined for every length and every admissible alphabet, and the required limit is fixed by the unique coefficient limits.",
+      "quantifiers": "For each natural k at least two, the sequence of expected widths tends to the specified real value as every natural length n tends to infinity.",
+      "scope_and_credit": "The evaluation is Gabric and Shallit’s Conjecture 5 in section 3, page 5. The pinned TrureTuring theorem is credited with the complete formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c76737c709f8dc1af9d03f0bf1c1ffa31997da0799929bf1acec66a96f086da",
+  "repository": "lean4human/L4H-20261209-215228-12F8-GabricShallitExpectedWidth",
+  "reviewer_operation": "site-review--epVnzILgXen60X10ICYkPCbc4KirfTSh822_n3kDgY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript preserves the alphabet and maximal block palindrome width of section 1, the uniform mean at the start of section 3, and the full equality in Conjecture 5. The coefficient list on page 5 fixes the zero-indexed A274199 entries starting at index one, doubled in the expansion. The target binds all natural alphabet sizes at least two, fixes the coefficient witness by every reverse-row limit, explicitly requires summability, and applies the same sum to the length limit. The empty-word convention agrees with the count in Theorem 2. The archive supplies the triangle identification, and the pinned theorem states the same proposition.",
+  "source_digest": "2bbc096e58c7c23b5bdf360c4f6ce724a1efa4a53fd47cfaf2e4bbfc2208c596",
+  "target_id": "proposition"
+}

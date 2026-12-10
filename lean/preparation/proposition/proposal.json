@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A block palindrome factorization is a decomposition\n$$w=w_m\\cdots w_1w_0w_1\\cdots w_m$$\nin which $w_1,\\ldots,w_m$ are nonempty and the centre block $w_0$ may be empty.",
+      "id": "block-palindrome-factorization",
+      "lean_fragment": "def GabricShallitExpectedWidth.IsBPFactorization {α : Type} (w : List α)\n    (bs : List (List α)) (c : List α) : Prop :=\n  (∀ b ∈ bs, b ≠ []) ∧ w = bs.reverse.flatten ++ c ++ bs.flatten",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The width is the number of nonempty blocks. Let $W(w)$ be the maximum width over these factorizations",
+      "id": "maximum-width",
+      "lean_fragment": "def GabricShallitExpectedWidth.bpWidth {α : Type} (bs : List (List α)) (c : List α) : ℕ :=\n  2 * bs.length + if c = [] then 0 else 1\n\n/-- The maximum width of a block palindrome factorization of the given word. -/\nnoncomputable def GabricShallitExpectedWidth.largestBPWidth {α : Type} (w : List α) : ℕ :=\n  sSup {t : ℕ | ∃ bs c,\n    GabricShallitExpectedWidth.IsBPFactorization w bs c ∧\n    GabricShallitExpectedWidth.bpWidth bs c = t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $k\\ge 2$ be an integer, and choose a word $w$ of length $n$ uniformly from the words over $\\Sigma_k=\\{0,\\ldots,k-1\\}$.",
+      "id": "uniform-expectation",
+      "lean_fragment": "noncomputable def GabricShallitExpectedWidth.expectedWidth (k n : ℕ) : ℝ :=\n  (∑ w : Fin n → Fin k, (GabricShallitExpectedWidth.largestBPWidth (List.ofFn w) : ℝ)) /\n    (k : ℝ) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $T(N,0)=1$, set $T(N,j)=0$ for $j>N$, and use\n$$T(N,j)=T(N-1,j-1)+T(N-1,2j)\\qquad(1\\le j\\le N).$$",
+      "id": "triangle-coefficients",
+      "lean_fragment": "def GabricShallitExpectedWidth.a274190 : ℕ → ℕ → ℕ\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | n + 1, m + 1 =>\n      if m + 1 ≤ n + 1 then\n        GabricShallitExpectedWidth.a274190 n m +\n          GabricShallitExpectedWidth.a274190 n (2 * (m + 1))\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reverse-row limits $b_d=\\lim_{N\\to\\infty}T(N,N-d)$, for $d\\ge 0$, give OEIS A274199, starting with $b_0=1$.",
+      "id": "reverse-row-limits",
+      "lean_fragment": "  ∀ k : ℕ, 2 ≤ k → ∃ a : ℕ → ℝ,\n    (∀ d, Tendsto\n      (fun N : ℕ => (GabricShallitExpectedWidth.a274190 N (N - d) : ℝ)) atTop (𝓝 (a d))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that these coefficient limits exist and that, for every integer $k\\ge 2$, the series below converges",
+      "id": "series-convergence",
+      "lean_fragment": "    Summable (fun i : ℕ => 2 * a (i + 1) / (k : ℝ) ^ (i + 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "gives the limiting expected width\n$$\\lim_{n\\to\\infty} E_{n,k}=1+\\sum_{d=1}^{\\infty}\\frac{2b_d}{k^d}.$$",
+      "id": "limiting-expected-width",
+      "lean_fragment": "    Tendsto (fun n => GabricShallitExpectedWidth.expectedWidth k n) atTop\n      (𝓝 (1 + ∑' i : ℕ, 2 * a (i + 1) / (k : ℝ) ^ (i + 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-10f9ff8a9118f8027d1e90e45f6b7a8b76f53c81",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the coefficients by reverse-row limits, requires convergence of the positively indexed series, and identifies its sum plus one with the limiting mean.",
+      "credit": "Daniel Gabric and Jeffrey Shallit posed Conjecture 5 in arXiv:2302.13147v2, section 3, page 5. The full formal proof is the TrureTuring theorem LargestFactorizationExpectedWidth.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "For each fixed alphabet size k at least two, find the exact limiting mean of the maximum block palindrome width of a uniform length-n word.",
+      "statement": "Let $k\\ge 2$ be an integer, and choose a word $w$ of length $n$ uniformly from the words over $\\Sigma_k=\\{0,\\ldots,k-1\\}$. A block palindrome factorization is a decomposition\n$$w=w_m\\cdots w_1w_0w_1\\cdots w_m$$\nin which $w_1,\\ldots,w_m$ are nonempty and the centre block $w_0$ may be empty. The width is the number of nonempty blocks. Let $W(w)$ be the maximum width over these factorizations, and let $E_{n,k}$ be the mean of $W(w)$.\n\nTo specify the coefficients, let $T(N,j)$ be the entry of the OEIS A274190 triangle at row $N$ and column $j$, with both indices starting at zero. Set $T(N,0)=1$, set $T(N,j)=0$ for $j>N$, and use\n$$T(N,j)=T(N-1,j-1)+T(N-1,2j)\\qquad(1\\le j\\le N).$$\nThe reverse-row limits $b_d=\\lim_{N\\to\\infty}T(N,N-d)$, for $d\\ge 0$, give OEIS A274199, starting with $b_0=1$.\n\nShow that these coefficient limits exist and that, for every integer $k\\ge 2$, the series below converges and gives the limiting expected width\n$$\\lim_{n\\to\\infty} E_{n,k}=1+\\sum_{d=1}^{\\infty}\\frac{2b_d}{k^d}.$$",
+      "title": "Gabric–Shallit Conjecture 5 on the expected width of the largest block palindrome factorization"
+    },
+    "zh": {
+      "contribution": "目标用三角表各行从右端取固定偏移后的极限定义系数，要求从正下标起的级数收敛，并把期望极限确定为该级数的和加一。",
+      "credit": "Daniel Gabric 与 Jeffrey Shallit 在 arXiv:2302.13147v2 第 3 节第 5 页提出猜想 5。完整形式化解答为 TrureTuring 在提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 LargestFactorizationExpectedWidth.result。",
+      "motivation": "固定至少含两个符号的字母表，求均匀随机的长度为 n 的词的最大块回文分解宽度的期望极限。",
+      "statement": "设 $k\\ge 2$ 为整数，从字母表 $\\Sigma_k=\\{0,\\ldots,k-1\\}$ 上的所有长度为 $n$ 的词中等概率选取一个词 $w$。块回文分解是指分解\n$$w=w_m\\cdots w_1w_0w_1\\cdots w_m,$$\n其中 $w_1,\\ldots,w_m$ 均非空，中心块 $w_0$ 可以为空。分解的宽度是其中非空块的个数。记 $W(w)$ 为这些分解的最大宽度，记 $E_{n,k}$ 为 $W(w)$ 的期望。\n\n为确定系数，记 $T(N,j)$ 为 OEIS A274190 三角表第 $N$ 行、第 $j$ 列的元素，行列均从零开始编号。规定 $T(N,0)=1$，当 $j>N$ 时令 $T(N,j)=0$，其余情形按\n$$T(N,j)=T(N-1,j-1)+T(N-1,2j)\\qquad(1\\le j\\le N)$$\n递推。从每行右端起取同一偏移 $d\\ge 0$ 得到的极限 $b_d=\\lim_{N\\to\\infty}T(N,N-d)$ 给出 OEIS A274199，其首项 $b_0=1$。\n\n证明上述系数极限存在，并证明对每个整数 $k\\ge 2$，下列级数收敛且给出期望宽度的极限\n$$\\lim_{n\\to\\infty} E_{n,k}=1+\\sum_{d=1}^{\\infty}\\frac{2b_d}{k^d}.$$",
+      "title": "Gabric–Shallit 关于最大块回文分解期望宽度的猜想 5"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215228-12F8-GabricShallitExpectedWidth",
+  "review_scope": {
+    "boundary_cases": "The alphabet k=2 is included. The empty word has width zero. The zero column is one, columns beyond the row are zero, the diagonal limit at d=0 is one, and the series begins at d=1.",
+    "correspondence": {
+      "conclusion": "The target requires every reverse-row limit to exist, the positive-index coefficient series to be summable, and the expected width to converge to one plus its sum.",
+      "correspondence": "The paper’s a_d is twice the zero-indexed A274199 entry b_d, as its entries 2, 4 and 6 confirm for d=1,2,3. The witness called a in Lean denotes b, and i+1 converts Lean’s zero-based series index to d.",
+      "definitions": "Finite lists encode the words and their paired blocks, and Fin n → Fin k indexes all words in the uniform average. The natural triangle a274190 and its reverse-row limits specify the entries of A274199.",
+      "hypotheses": "The only alphabet-size hypothesis is 2 ≤ k for a natural k. Both the word length n and the row index N tend to infinity with the relevant parameters k and d held fixed.",
+      "reviewer": "site-review--epVnzILgXen60X10ICYkPCbc4KirfTSh822_n3kDgY",
+      "scope": "This registration covers the full Conjecture 5 for uniform words. Its three obligations make explicit the coefficients and convergence of the original infinite equality. Section 5 separately raises a counting recurrence for coincident smallest and largest factorizations.",
+      "source_statement": "Section 3, page 5, Conjecture 5 specifies the exact expansion of the limiting expected largest BP width for every alphabet size k at least two. Section 1 and the opening of section 3 define the statistic and its mean."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sums, the natural-number supremum, real summability and convergence. The pinned TrureTuring reference supplies the separate proof of the proposition.",
+    "domains": "The indices k, n, N, j and d are natural numbers. Words are lists over Fin k, widths and triangle entries are natural, and the expectation, coefficient limits and series are real.",
+    "nonvacuity": "The k≥2 hypothesis includes every binary and larger finite alphabet. A centre-only factorization exists for every word and the finite set of attainable widths has a maximum.",
+    "preparer": "site-publication-10f9ff8a9118f8027d1e90e45f6b7a8b76f53c81",
+    "reviewer": "site-review--epVnzILgXen60X10ICYkPCbc4KirfTSh822_n3kDgY",
+    "source_sha256": "2bbc096e58c7c23b5bdf360c4f6ce724a1efa4a53fd47cfaf2e4bbfc2208c596",
+    "target_digest": "49360d1d7c5fe21c056ec108fb07cf8c152c9a7844c19b2648119edbcefbde7e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Gabric",
+      "Jeffrey Shallit"
+    ],
+    "locator": "arXiv:2302.13147v2, §3, Conjecture 5, p. 5. Section 1, pp. 1–2, defines the alphabet, the factorization and its width. Section 3, p. 5, defines the expected width and displays the first coefficients.",
+    "path": "README.md",
+    "prior_credit": "Daniel Gabric and Jeffrey Shallit proposed Conjecture 5 in the 2023 paper. TrureTuring’s fixed result proves the reverse-row coefficient limits, summability, and convergence of the uniform expected width to the conjectured value for every integer k ≥ 2.",
+    "revision": "10f9ff8a9118f8027d1e90e45f6b7a8b76f53c81",
+    "sha256": "2bbc096e58c7c23b5bdf360c4f6ce724a1efa4a53fd47cfaf2e4bbfc2208c596"
+  },
+  "source_digest": "2bbc096e58c7c23b5bdf360c4f6ce724a1efa4a53fd47cfaf2e4bbfc2208c596",
+  "sources": {
+    "README.md": {
+      "sha256": "2bbc096e58c7c23b5bdf360c4f6ce724a1efa4a53fd47cfaf2e4bbfc2208c596"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nDefinitions adapted from TrureTuring (Apache-2.0), revision\n0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5, in GreedyRenewal.lean,\nCompositionInversion.lean and LargestFactorizationExpectedWidth.lean.\n-/\n\nopen scoped BigOperators\nopen Filter Topology\n\n/-- The paired blocks are listed from the centre outwards. -/\ndef GabricShallitExpectedWidth.IsBPFactorization {α : Type} (w : List α)\n    (bs : List (List α)) (c : List α) : Prop :=\n  (∀ b ∈ bs, b ≠ []) ∧ w = bs.reverse.flatten ++ c ++ bs.flatten\n\n/-- Count both copies of each paired block and the centre when it is nonempty. -/\ndef GabricShallitExpectedWidth.bpWidth {α : Type} (bs : List (List α)) (c : List α) : ℕ :=\n  2 * bs.length + if c = [] then 0 else 1\n\n/-- The maximum width of a block palindrome factorization of the given word. -/\nnoncomputable def GabricShallitExpectedWidth.largestBPWidth {α : Type} (w : List α) : ℕ :=\n  sSup {t : ℕ | ∃ bs c,\n    GabricShallitExpectedWidth.IsBPFactorization w bs c ∧\n    GabricShallitExpectedWidth.bpWidth bs c = t}\n\n/-- The uniform mean over the words of length n on an alphabet of k letters. -/\nnoncomputable def GabricShallitExpectedWidth.expectedWidth (k n : ℕ) : ℝ :=\n  (∑ w : Fin n → Fin k, (GabricShallitExpectedWidth.largestBPWidth (List.ofFn w) : ℝ)) /\n    (k : ℝ) ^ n\n\n/-- The entries of the OEIS A274190 triangle, padded with zeros past each row. -/\ndef GabricShallitExpectedWidth.a274190 : ℕ → ℕ → ℕ\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | n + 1, m + 1 =>\n      if m + 1 ≤ n + 1 then\n        GabricShallitExpectedWidth.a274190 n m +\n          GabricShallitExpectedWidth.a274190 n (2 * (m + 1))\n      else 0\n\n/-- Gabric–Shallit Conjecture 5 with the coefficients given by the reverse-row limits. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k → ∃ a : ℕ → ℝ,\n    (∀ d, Tendsto\n      (fun N : ℕ => (GabricShallitExpectedWidth.a274190 N (N - d) : ℝ)) atTop (𝓝 (a d))) ∧\n    Summable (fun i : ℕ => 2 * a (i + 1) / (k : ℝ) ^ (i + 1)) ∧\n    Tendsto (fun n => GabricShallitExpectedWidth.expectedWidth k n) atTop\n      (𝓝 (1 + ∑' i : ℕ, 2 * a (i + 1) / (k : ℝ) ^ (i + 1)))\n",
+    "state": "preparing",
+    "target_digest": "49360d1d7c5fe21c056ec108fb07cf8c152c9a7844c19b2648119edbcefbde7e"
+  },
+  "target_id": "proposition"
+}
